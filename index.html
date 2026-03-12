@@ -10,6 +10,16 @@
     </style>
 </head>
 <body>
-    <iframe src="https://script.google.com/macros/s/AKfycbx4FbkXubpWyCE70hQk-CGBx4MDr4_1PtwsOt7rCRVKGgrJl_1FK-VBBWHs1KnvdPJuFA/exec"></iframe>
+    <script>
+        // Este script detecta si en la URL hay un "?p=dash" o "?cancelar=..."
+        // y se lo pasa automáticamente al link de Google Apps Script.
+        const googleScriptUrl = "https://script.google.com/macros/s/AKfycbx4FbkXubpWyCE70hQk-CGBx4MDr4_1PtwsOt7rCRVKGgrJl_1FK-VBBWHs1KnvdPJuFA/exec";
+        const urlParams = window.location.search;
+        
+        // Creamos el iframe dinámicamente con los parámetros heredados
+        const iframe = document.createElement('iframe');
+        iframe.src = googleScriptUrl + urlParams;
+        document.body.appendChild(iframe);
+    </script>
 </body>
 </html>
